@@ -48,7 +48,7 @@ export function scanText(text, options = {}) {
 }
 
 export function mask(s) {
-  return String(s).replace(/(github_pat_|gh[pousr]_|sk-[a-z-]*|AKIA|Bearer\s+)[A-Za-z0-9._-]{8,}/gi, '$1••••••••');
+  return String(s).replace(/(github_pat_|gh[pousr]_|sk-(?:proj-|ant-|live-)?|AKIA|Bearer\s+)[A-Za-z0-9._-]{8,}/gi, '$1••••••••');
 }
 export function formatText(report) {
   const lines = [`Scanned ${report.scannedLines} lines · high=${report.counts.high} medium=${report.counts.medium} low=${report.counts.low}`];
